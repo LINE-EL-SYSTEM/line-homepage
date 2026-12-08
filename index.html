@@ -160,13 +160,28 @@
       display: flex; flex-direction: column;
     }
     .model-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .model-thumb {
-      height: 140px; background: #0f172a; position: relative;
-      display: flex; align-items: center; justify-content: center;
-      color: #64748b; font-size: 12px; text-align: center; padding: 10px;
+   .model-thumb {
+      height: 156px;
+      background: #0d1420;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
       border-bottom: 1px solid var(--border-dark);
+      overflow: hidden;
     }
-    .model-thumb img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+
+    .model-thumb img {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+    }
     .model-badge {
       position: absolute; top: 8px; left: 8px; z-index: 2;
       background: rgba(11, 17, 26, 0.85); color: var(--accent);
