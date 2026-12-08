@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>라인주식회사 | LINE ELEVATOR SYSTEM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b111a;
+      --bg-section: #111827;
+      --bg-card: #182232;
+      --bg-light: #f8fafc;
+      --accent: #f37021;
+      --accent-hover: #d95d14;
+      --text-white: #ffffff;
+      --text-gray: #9ca3af;
+      --text-dark: #1e293b;
+      --border-dark: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 상단 네비게이션 (투명 오버레이 헤더) */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(11, 17, 26, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-ko {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .logo-en {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+
+    nav ul li a {
+      font-size: 15px;
+      font-weight: 500;
+      color: #e5e7eb;
+      transition: color 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-catalog {
+      padding: 9px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+      transition: all 0.2s;
+    }
+
+    .btn-catalog:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-contact-top {
+      padding: 10px 20px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .btn-contact-top:hover {
+      background: var(--accent-hover);
+    }
+
+    /* 히어로 섹션 (메인 첫 화면) */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 130px 24px 80px;
+      /* 추후 실제 공장 배경 사진을 넣으려면 아래 url('images/hero-bg.jpg') 경로의 사진만 추가하세요 */
+      background:
+        linear-gradient(90deg, rgba(11, 17, 26, 0.92) 0%, rgba(11, 17, 26, 0.78) 55%, rgba(11, 17, 26, 0.65) 100%),
+        url('images/hero-bg.jpg') center/cover no-repeat,
+        radial-gradient(circle at 75% 40%, #1e293b 0%, #0b111a 70%);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4.5vw, 56px);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -1px;
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin-bottom: 38px;
+      font-weight: 400;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 72px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* 핵심 숫자 지표 3개 */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(160px, 240px));
+      gap: 32px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .stat-item .stat-num {
+      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+      font-size: clamp(32px, 3.5vw, 44px);
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-item .stat-label {
+      font-size: 14px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    /* 공통 섹션 스타일 */
+    section {
+      padding: 100px 24px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 56px;
+    }
+
+    .section-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-gray);
+      max-width: 650px;
+    }
+
+    /* 회사안내 섹션 */
+    .about-section {
+      background: var(--bg-section);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .about-text p {
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .about-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .point-box {
+      background: var(--bg-card);
+      padding: 20px;
+      border-radius: 6px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .point-box strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .point-box span {
+      font-size: 13px;
+      color: var(--text-gray);
+    }
+
+    .about-visual {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .placeholder-badge {
+      position: relative;
+      z-index: 1;
+      background: rgba(11, 17, 26, 0.8);
+      border: 1px dashed rgba(255, 255, 255, 0.3);
+      padding: 24px 32px;
+      border-radius: 6px;
+      color: #9ca3af;
+      font-size: 14px;
+    }
+
+    /* 주요 사업분야 / 제품 4가지 */
+    .products-section {
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .product-img {
+      height: 200px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid var(--border-dark);
+      color: #64748b;
+      font-size: 13px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .product-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 3px;
+    }
+
+    .product-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-body h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .product-body p {
+      font-size: 14px;
+      color: var(--text-gray);
+      margin-bottom: 20px;
+    }
+
+    .product-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 보유 설비 및 품질·인증 */
+    .facility-section {
+      background: var(--bg-section);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .facility-card {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 28px 24px;
+    }
+
+    .facility-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .facility-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .facility-card p {
+      font-size: 14px;
+      color: var(--text-gray);
+    }
+
+    /* 견적문의 섹션 */
+    .contact-section {
+      background: var(--bg-dark);
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 48px;
+    }
+
+    .contact-info h3 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .contact-info p {
+      color: var(--text-gray);
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .info-list li {
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    .info-list li strong {
+      display: block;
+      color: var(--accent);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg-dark);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn-submit {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 6px;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-hover);
+    }
+
+    /* 푸터 (하단 회사 정보) */
+    footer {
+      background: #070b11;
+      border-top: 1px solid var(--border-dark);
+      padding: 56px 24px 40px;
+      color: var(--text-gray);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-dark);
+      margin-bottom: 24px;
+    }
+
+    .footer-company {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .footer-details p {
+      margin-bottom: 4px;
+    }
+
+    .footer-details span {
+      margin-right: 16px;
+    }
+
+    /* 반응형 (태블릿·모바일) */
+    @media (max-width: 1024px) {
+      .product-grid,
+      .facility-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-grid,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .product-grid,
+      .facility-grid,
+      .about-points,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .contact-wrap {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 메뉴바 -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <div class="logo-mark">L</div>
+        <div class="logo-text">
+          <span class="logo-ko">라인주식회사</span>
+          <span class="logo-en">LINE ELEVATOR SYSTEM</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#about">회사안내</a></li>
+          <li><a href="#products">사업분야</a></li>
+          <li><a href="#facility">설비·품질</a></li>
+          <li><a href="#contact">견적문의</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#products" class="btn-catalog">제품안내</a>
+        <a href="#contact" class="btn-contact-top">견적문의</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 히어로 섹션 -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">PRECISION MANUFACTURING SINCE 2020</span>
+      <h1 class="hero-title">정밀한 설계와 완벽한 마감으로<br>엘리베이터 공간의 기준을 만듭니다</h1>
+      <p class="hero-desc">
+        라인주식회사(LINE ELEVATOR SYSTEM)는 엘리베이터 의장재 및 정밀 판금 전문 제조 기업으로서
+        최고의 품질과 철저한 납기 준수로 고객의 신뢰에 보답합니다.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">견적문의 하기 →</a>
+        <a href="#products" class="btn-secondary">주요 제품 보기</a>
+      </div>
+
+      <!-- 핵심 숫자 3개 -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">0%</div>
+          <div class="stat-label">목표 불량률 · 무결점 품질관리</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">철저한 일정 관리 · 납기준수율</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2,500+</div>
+          <div class="stat-label">연간 현장 납품 및 제작 실적</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 회사안내 섹션 -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-sub">ABOUT LINE ELEVATOR SYSTEM</span>
+        <h2 class="section-title">정밀 판금 기술로 완성하는 승강기 인테리어</h2>
+        <p class="section-desc">
+          설계부터 레이저 가공, 절곡, 조립, 출고까지 원스톱 생산 체계를 갖추고 있습니다.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>고객 현장에 딱 맞는 맞춤형 엘리베이터 의장재 솔루션을 제공합니다.</h3>
+          <p>
+            라인주식회사는 2020년 설립 이래 엘리베이터 조명천장, 인테리어 판넬, 홀랜턴, 홀버튼 등 카 내부 디자인 및 승강기 전용 에어컨, 공기청정기 등
+            승강기 내부 공간의 품격과 쾌적함을 높이는 핵심 제품을 전문적으로 제조·공급하고 있습니다.
+          </p>
+          <p>
+            정밀한 치수 관리와 체계적인 공정 검수를 통해 현장 시공 오차를 최소화하며,
+            약속된 납기를 반드시 지키는 든든한 제조 파트너가 되겠습니다.
+          </p>
+
+          <div class="about-points">
+            <div class="point-box">
+              <strong>정밀 설계·가공</strong>
+              <span>카사이즈 맞춤형 정밀 판금 및 도면 대응</span>
+            </div>
+            <div class="point-box">
+              <strong>엄격한 품질 시스템</strong>
+              <span>ISO 9001 품질경영시스템 기반 전수 검수</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-visual">
+          <!-- 실제 공장 전경 사진을 넣으려면 images 폴더에 about.jpg 파일을 넣으세요 -->
+          <img src="images/about.jpg" alt="라인주식회사 공장 전경" onerror="this.style.display='none'">
+          <div class="placeholder-badge">
+            <strong>공장 / 대표 제품 이미지 영역</strong><br>
+            (추후 images/about.jpg 파일 추가 시 자동 표시)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 주요 사업분야 / 제품 4가지 -->
+  <section id="products" class="products-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-sub">BUSINESS & PRODUCTS</span>
+        <h2 class="section-title">주요 사업분야 및 제품</h2>
+        <p class="section-desc">
+          현장 사양과 건축 디자인에 맞춰 제작되는 라인주식회사의 핵심 제품군입니다.
+        </p>
+      </div>
+
+      <div class="product-grid">
+        <!-- 제품 1 -->
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-num">01</span>
+            <img src="images/product-1.jpg" alt="엘리베이터 조명천장" onerror="this.style.display='none'">
+            <span>제품 사진 영역<br>(images/product-1.jpg)</span>
+          </div>
+          <div class="product-body">
+            <div>
+              <h3>엘리베이터 조명천장</h3>
+              <p>세련된 LED 광학 설계와 견고한 프레임 구조로 승강기 내부 분위기를 완성하는 맞춤형 조명천장입니다.</p>
+            </div>
+            <a href="#contact" class="product-link">사양 및 견적 문의 →</a>
+          </div>
+        </div>
+
+        <!-- 제품 2 -->
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-num">02</span>
+            <img src="images/product-2.jpg" alt="엘리베이터 인테리어 판넬" onerror="this.style.display='none'">
+            <span>제품 사진 영역<br>(images/product-2.jpg)</span>
+          </div>
+          <div class="product-body">
+            <div>
+              <h3>엘리베이터 인테리어 판넬</h3>
+              <p>정밀 V-커팅과 절곡 기술로 마감 완성도를 높인 고내구성 벽면 의장 판넬입니다.</p>
+            </div>
+            <a href="#contact" class="product-link">사양 및 견적 문의 →</a>
+          </div>
+        </div>
+
+        <!-- 제품 3 -->
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-num">03</span>
+            <img src="images/product-3.jpg" alt="엘리베이터 에어컨" onerror="this.style.display='none'">
+            <span>제품 사진 영역<br>(images/product-3.jpg)</span>
+          </div>
+          <div class="product-body">
+            <div>
+              <h3>엘리베이터 에어컨</h3>
+              <p>승강기 상부 구조에 최적화되어 저소음·고효율 냉방 성능을 제공하는 승강기 전용 냉방 시스템입니다.</p>
+            </div>
+            <a href="#contact" class="product-link">사양 및 견적 문의 →</a>
+          </div>
+        </div>
+
+        <!-- 제품 4 -->
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-num">04</span>
+            <img src="images/product-4.jpg" alt="엘리베이터 공기청정기" onerror="this.style.display='none'">
+            <span>제품 사진 영역<br>(images/product-4.jpg)</span>
+          </div>
+          <div class="product-body">
+            <div>
+              <h3>엘리베이터 공기청정기</h3>
+              <p>밀폐된 승강기 내부의 미세먼지와 유해 공기를 신속하게 정화하여 쾌적한 탑승 환경을 유지합니다.</p>
+            </div>
+            <a href="#contact" class="product-link">사양 및 견적 문의 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 보유 설비 및 품질·인증 -->
+  <section id="facility" class="facility-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-sub">FACILITIES & QUALITY</span>
+        <h2 class="section-title">보유 설비 및 품질 경쟁력</h2>
+        <p class="section-desc">
+          최신 판금 가공 설비와 표준화된 품질 인증으로 오차 없는 정밀 제품을 생산합니다.
+        </p>
+      </div>
+
+      <div class="facility-grid">
+        <div class="facility-card">
+          <span class="facility-tag">EQUIPMENT 01</span>
+          <h3>레이저 커팅기</h3>
+          <p>고출력 정밀 레이저 가공으로 복잡한 형상과 미세 홀까지 깨끗하고 정확하게 절단합니다.</p>
+        </div>
+
+        <div class="facility-card">
+          <span class="facility-tag">EQUIPMENT 02</span>
+          <h3>CNC V-커팅기</h3>
+          <p>절곡 부위의 정밀한 V홈 가공으로 날카롭고 미려한 직각 모서리 라인을 구현합니다.</p>
+        </div>
+
+        <div class="facility-card">
+          <span class="facility-tag">EQUIPMENT 03</span>
+          <h3>정밀 절곡기</h3>
+          <p>다단 절곡 및 역밴딩 등 다양한 판금 규격을 오차 없이 균일하게 성형합니다.</p>
+        </div>
+
+        <div class="facility-card">
+          <span class="facility-tag">CERTIFICATION</span>
+          <h3>ISO 9001 품질인증</h3>
+          <p>국제 표준 품질경영시스템 인증을 바탕으로 원자재 입고부터 출하까지 철저히 관리합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 견적문의 섹션 -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <span class="section-sub">CONTACT US</span>
+          <h3>제품 및 견적 문의</h3>
+          <p>
+            도면이나 현장 규격(카사이즈, 수량, 납기일)을 남겨주시면 담당자 확인 후 신속하게 안내해 드립니다.
+          </p>
+
+          <ul class="info-list">
+            <li>
+              <strong>본사 / 공장 주소</strong>
+              [경기도 광주시 초월읍 동막골길 150-43]
+            </li>
+            <li>
+              <strong>대표 전화 / 팩스</strong>
+              TEL: [031 - 797 - 7764] / FAX: [031 - 797 - 7714]
+            </li>
+            <li>
+              <strong>견적문의 이메일</strong>
+              [bestline@lineel.co.kr]
+            </li>
+            <li>
+              <strong>운영 시간</strong>
+              평일 09:00 ~ 18:00 (주말·공휴일 휴무)
+            </li>
+          </ul>
+        </div>
+
+        <!-- 견적문의 폼 (추후 Formspree 등 무료 폼 서비스 연결 가능) -->
+        <form class="contact-form" onsubmit="handleQuoteSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>업체명 / 현장명 *</label>
+              <input type="text" id="company" placeholder="예: ○○엘리베이터 / ○○현장" required>
+            </div>
+            <div class="form-group">
+              <label>담당자명 *</label>
+              <input type="text" id="manager" placeholder="성함을 입력해 주세요" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>연락처 *</label>
+              <input type="tel" id="phone" placeholder="예: 010-0000-0000" required>
+            </div>
+            <div class="form-group">
+              <label>문의 품목</label>
+              <select id="item">
+                <option value="엘리베이터 조명천장">엘리베이터 조명천장</option>
+                <option value="엘리베이터 인테리어 판넬">엘리베이터 인테리어 판넬</option>
+                <option value="엘리베이터 에어컨">엘리베이터 에어컨</option>
+                <option value="엘리베이터 공기청정기">엘리베이터 공기청정기</option>
+                <option value="기타 / 복합 문의">기타 / 복합 문의</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>문의 내용 (규격, 수량, 희망 납기일 등) *</label>
+            <textarea id="message" rows="4" placeholder="카사이즈, 모델 타입, 수량 등을 적어주시면 빠른 견적이 가능합니다." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">견적문의 접수하기</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단 푸터 -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-company">라인주식회사 (LINE ELEVATOR SYSTEM)</div>
+          <div class="footer-details">
+            <p>
+              <span>대표자 : 김희진</span>
+              <span>사업자등록번호 : [568-87-01035]</span>
+            </p>
+            <p>
+              <span>본사/공장 : [경기도 광주시 초월읍 동막골길 150-43]</span>
+            </p>
+            <p>
+              <span>TEL : [031-797-7764]</span>
+              <span>FAX : [031-797-7714]</span>
+              <span>E-mail : [bestline@lineel.co.kr]</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div>
+        © 2026 LINE ELEVATOR SYSTEM. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 임시 이메일 발송 연결 스크립트 (추후 Formspree 연결 전까지 메일 앱으로 바로 연결)
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      const company = document.getElementById('company').value;
+      const manager = document.getElementById('manager').value;
+      const phone = document.getElementById('phone').value;
+      const item = document.getElementById('item').value;
+      const message = document.getElementById('message').value;
+
+      const subject = encodeURIComponent(`[홈페이지 견적문의] ${company} - ${item}`);
+      const body = encodeURIComponent(
+        `업체명/현장명: ${company}\n담당자명: ${manager}\n연락처: ${phone}\n문의품목: ${item}\n\n문의내용:\n${message}`
+      );
+
+      // 아래 이메일 주소를 실제 수신 이메일로 변경하세요
+      window.location.href = `mailto:bestline@lineel.co.kr?subject=${subject}&body=${body}`;
+    }
+  </script>
+
+</body>
+</html>
