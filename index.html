@@ -58,15 +58,15 @@
     .logo-ko { font-size: 18px; font-weight: 700; line-height: 1.2; display: block; }
     .logo-en { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 600; color: var(--accent); letter-spacing: 1.5px; display: block; }
     nav ul { display: flex; list-style: none; gap: 28px; align-items: center; }
-    nav ul li a { font-size: 14px; font-weight: 500; color: #e5e7eb; transition: color 0.2s; }
+    nav ul li a { font-size: 14px; font-weight: 500; color: #e5e7eb; transition: color 0.2s; white-space: nowrap; }
     nav ul li a:hover { color: var(--accent); }
     .btn-contact-top {
       padding: 10px 20px; background: var(--accent); color: #fff;
-      border-radius: 4px; font-size: 14px; font-weight: 700; transition: background 0.2s;
+      border-radius: 4px; font-size: 14px; font-weight: 700; transition: background 0.2s; white-space: nowrap;
     }
     .btn-contact-top:hover { background: var(--accent-hover); }
 
-    /* 히어로 섹션 (제작된 배경 이미지 적용) */
+    /* 히어로 섹션 */
     .hero {
       position: relative;
       min-height: 100vh;
@@ -74,6 +74,7 @@
       padding: 130px 24px 80px;
       background:
         linear-gradient(90deg, rgba(11, 17, 26, 0.88) 0%, rgba(11, 17, 26, 0.55) 45%, rgba(11, 17, 26, 0.2) 75%, rgba(11, 17, 26, 0.1) 100%),
+        url('hero-bg.png') center right/cover no-repeat,
         url('hero-bg.png') center right/cover no-repeat;
       border-bottom: 1px solid var(--border-dark);
     }
@@ -102,7 +103,7 @@
     .btn-secondary {
       background: rgba(11, 17, 26, 0.6); color: #fff; padding: 14px 28px;
       border-radius: 4px; font-size: 15px; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px); display: inline-flex; align-items: center; gap: 8px;
     }
     .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); }
 
@@ -125,7 +126,7 @@
       color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; display: block;
     }
     .section-title { font-size: clamp(25px, 3vw, 36px); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; }
-    .section-desc { font-size: 15px; color: var(--text-gray); max-width: 720px; }
+    .section-desc { font-size: 15px; color: var(--text-gray); max-width: 760px; }
 
     /* 회사개요 & 연혁 */
     .about-section { background: var(--bg-section); border-bottom: 1px solid var(--border-dark); }
@@ -200,8 +201,46 @@
     .model-spec { font-size: 12px; color: var(--text-gray); line-height: 1.45; margin-bottom: 10px; }
     .model-more { font-size: 12px; font-weight: 700; color: var(--accent); }
 
+    /* 엘리베이터 에어컨 소개 섹션 */
+    .aircon-section { background: var(--bg-section); border-bottom: 1px solid var(--border-dark); }
+    .aircon-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      background: var(--bg-card); border: 1px solid var(--border-dark); border-left: 4px solid var(--accent);
+      border-radius: 8px; padding: 24px 28px; margin-bottom: 28px;
+    }
+    .aircon-banner h3 { font-size: 20px; margin-bottom: 6px; color: #fff; }
+    .aircon-banner p { font-size: 14px; color: #cbd5e1; }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 28px;
+    }
+    .feature-card {
+      background: var(--bg-card); border: 1px solid var(--border-dark); border-radius: 8px; padding: 20px;
+    }
+    .feature-no {
+      font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800;
+      color: var(--accent); margin-bottom: 8px; display: block;
+    }
+    .feature-card h4 { font-size: 16px; color: #fff; margin-bottom: 8px; }
+    .feature-card p { font-size: 13px; color: var(--text-gray); line-height: 1.5; }
+
+    .spec-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 24px;
+    }
+    .spec-card {
+      background: var(--bg-card); border: 1px solid var(--border-dark); border-radius: 8px; padding: 24px;
+    }
+    .spec-card h3 { font-size: 18px; color: #fff; margin-bottom: 6px; }
+    .spec-sub { font-size: 13px; color: var(--accent); font-weight: 700; margin-bottom: 14px; display: block; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .spec-table th, .spec-table td {
+      padding: 9px 10px; border-bottom: 1px solid var(--border-dark); text-align: left;
+    }
+    .spec-table th { color: var(--text-gray); font-weight: 600; width: 38%; }
+    .spec-table td { color: #e2e8f0; }
+    .spec-note { font-size: 12px; color: var(--text-gray); margin-top: 10px; }
+
     /* 기타 사업품목 & 설비·인증·실적 */
-    .sub-section { background: var(--bg-section); border-bottom: 1px solid var(--border-dark); }
+    .sub-section { background: var(--bg-dark); border-bottom: 1px solid var(--border-dark); }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .panel-box {
       background: var(--bg-card); border: 1px solid var(--border-dark); border-radius: 8px; padding: 26px;
@@ -214,7 +253,7 @@
     }
 
     /* 견적문의 */
-    .contact-section { background: var(--bg-dark); }
+    .contact-section { background: var(--bg-section); border-bottom: 1px solid var(--border-dark); }
     .contact-wrap {
       display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px;
       background: var(--bg-card); border: 1px solid var(--border-dark); border-radius: 10px; padding: 40px;
@@ -286,11 +325,13 @@
 
     @media (max-width: 1100px) {
       .models-grid { grid-template-columns: repeat(3, 1fr); }
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 820px) {
       nav ul { display: none; }
-      .info-grid, .two-col, .contact-wrap, .form-row { grid-template-columns: 1fr; }
+      .info-grid, .two-col, .spec-grid, .contact-wrap, .form-row { grid-template-columns: 1fr; }
       .models-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: 1fr; }
       .hero-stats { grid-template-columns: 1fr; }
     }
   </style>
@@ -310,6 +351,7 @@
         <ul>
           <li><a href="#about">회사개요·연혁</a></li>
           <li><a href="#models">천장모델 15종</a></li>
+          <li><a href="#aircon">에어컨</a></li>
           <li><a href="#business">사업·설비·인증</a></li>
           <li><a href="#contact">견적문의</a></li>
         </ul>
@@ -329,6 +371,7 @@
       </p>
       <div class="hero-buttons">
         <a href="#models" class="btn-primary">천장모델 15종 보기 →</a>
+        <a href="#aircon" class="btn-secondary">에어컨 소개자료 보기</a>
         <a href="#contact" class="btn-secondary">견적문의 하기</a>
       </div>
       <div class="hero-stats">
@@ -425,6 +468,114 @@
     </div>
   </section>
 
+  <!-- 엘리베이터 에어컨 소개 -->
+  <section id="aircon" class="aircon-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-sub">ELEVATOR AIR CONDITIONING SYSTEM</span>
+        <h2 class="section-title">엘리베이터 전용 에어컨 시스템 (MEK-190 / MEK-i70)</h2>
+        <p class="section-desc">
+          승객의 쾌적한 탑승 환경과 에너지 절감을 동시에 구현하는 엘리베이터 전용 에어컨 라인업입니다.
+          (월 150~200대 생산 규모 · TK, 현대, 오티스 등 납품)
+        </p>
+      </div>
+
+      <div class="aircon-banner">
+        <div>
+          <h3>쾌적한 실내 온도 유지 · 인버터 에너지 절감 · 스마트 제어</h3>
+          <p>소형·경량 설계로 카 상부 공간에 안정적으로 설치되며, 앱 제어 및 유선/IoT 중앙제어(옵션)를 지원합니다.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="aircon-brochure.pdf" download="에어컨소개자료_라인.pdf" class="btn-secondary">
+            에어컨 소개자료 PDF 다운로드
+          </a>
+          <button type="button" class="btn-primary" style="border: none; cursor: pointer;" onclick="selectAirconQuote('MEK-190 / MEK-i70')">
+            에어컨 견적문의 하기 →
+          </button>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-no">01 · INVERTER</span>
+          <h4>인버터 기술 적용</h4>
+          <p>인버터 방식으로 에너지 효율을 높이고 소음과 진동을 최소화하여 쾌적한 사용 환경을 제공합니다.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-no">02 · SMART CONTROL</span>
+          <h4>스마트 제어</h4>
+          <p>Bluetooth 앱, 리모컨, 유/무선 중앙제어 지원으로 편리한 운전 상태 확인 및 관리가 가능합니다.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-no">03 · COMPACT DESIGN</span>
+          <h4>소형·경량 설계</h4>
+          <p>콤팩트한 사이즈와 경량 설계로 승강기 카 상부 구조에 최적화되어 안전하고 빠르게 설치됩니다.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-no">04 · ECO REFRIGERANT</span>
+          <h4>냉매 적용 설계</h4>
+          <p>승강기 환경에 맞춘 냉매 사양과 비산증발식 응축수 처리로 안정적인 냉방 성능을 확보했습니다.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-no">05 · AIR PURIFICATION</span>
+          <h4>HEPA 공기정화</h4>
+          <p>미세먼지와 유해물질을 걸러내는 공기정화 기능을 적용해 승객에게 쾌적한 공기를 제공합니다.</p>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-card">
+          <h3>MEK-190 제품 사양</h3>
+          <span class="spec-sub">적용 중량 1,800kg 이하 · 에너지효율 1등급</span>
+          <table class="spec-table">
+            <tr><th>냉방용량</th><td>9,000 BTU / 2,286 kcal / 2.5 kW</td></tr>
+            <tr><th>난방용량</th><td>2.3 kW (옵션)</td></tr>
+            <tr><th>전원</th><td>220V / 60Hz</td></tr>
+            <tr><th>냉방 / 난방 소비전력</th><td>780W (냉방 정격전류 3.8A) / 780W</td></tr>
+            <tr><th>구동방식 / 냉매</th><td>Inverter / R410A</td></tr>
+            <tr><th>크기 (W×D×H) / 무게</th><td>584 × 486 × 365 mm / 24 kg</td></tr>
+            <tr><th>조작방식 / 응축수</th><td>Bluetooth / Remote / 중앙제어(유·무선) / 비산증발식</td></tr>
+          </table>
+          <p class="spec-note">* 난방, 리모컨 제어, 중앙제어는 옵션사항입니다.</p>
+        </div>
+
+        <div class="spec-card">
+          <h3>MEK-i70 초소형 제원</h3>
+          <span class="spec-sub">초소형 경량 모델 · HEPA 필터 탑재</span>
+          <table class="spec-table">
+            <tr><th>냉방능력 / 소비전력</th><td>2.0 kW / 750 W</td></tr>
+            <tr><th>난방능력 / 소비전력</th><td>2.0 kW / 700 W</td></tr>
+            <tr><th>구동방식</th><td>Inverter</td></tr>
+            <tr><th>조작방식</th><td>Bluetooth / 유·무선 중앙제어</td></tr>
+            <tr><th>외형 크기 / 제품무게</th><td>300 × 300 × 735 mm / 20 kg</td></tr>
+            <tr><th>냉매 / 전원</th><td>R32 / 220V / 60Hz</td></tr>
+            <tr><th>공기청정기능</th><td>유 (HEPA 필터 탑재)</td></tr>
+          </table>
+          <p class="spec-note">* 현장 조건 및 제어 방식에 따라 사양 구성을 협의할 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel-box">
+          <h3>스마트 앱 & 중앙제어 기능 (옵션)</h3>
+          <ul>
+            <li><strong>안드로이드 제어 앱:</strong> 연결 상태, 현재·설정 온도, 송풍/에어컨/히터/청정기 모드, 예약·통계·설정 지원</li>
+            <li><strong>다대수 중앙제어:</strong> 관리실 PC 또는 앱에서 호기별 상세 정보 조회, 고장·수리 이력, 스케줄 운전, 전 호기 현황 관리</li>
+            <li><strong>연계 방식:</strong> 유선(RS485 To Ethernet / 1:1 UTP 선로) 및 IoT 기반 감시·제어 지원(기존 CRT 감시반 연동 가능)</li>
+          </ul>
+        </div>
+        <div class="panel-box">
+          <h3>설치 포인트 및 전국 설치·A/S</h3>
+          <ul>
+            <li><strong>설치 포인트:</strong> 승강기 카 상부 구조에 맞춘 안전 배치 및 정비·점검이 용이한 덕트/배선 구성</li>
+            <li><strong>서비스 네트워크:</strong> 수도권(3팀 · 서울/경기), 지방(2팀 · 충청/경상) 전문 설치 인력 운영</li>
+            <li><strong>A/S 프로세스:</strong> 접수 → 사전준비 → 설치·점검 → 시운전·검수 → 사후관리 (A/S 문의: 031-797-7764)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 사업분야·설비·인증 -->
   <section id="business" class="sub-section">
     <div class="container">
@@ -472,13 +623,13 @@
           <span class="section-sub">CONTACT & QUOTE</span>
           <h2 class="section-title" style="font-size: 26px;">견적 및 사양 문의</h2>
           <p style="color: var(--text-gray); font-size: 14px;">
-            원하시는 천장 모델(CSH-001~041 등)과 카사이즈, 대수, 납기일을 남겨주시면 빠르게 안내해 드립니다.
+            원하시는 천장 모델(CSH-001~041 등) 또는 에어컨(MEK-190 / MEK-i70)과 카사이즈, 대수, 납기일을 남겨주시면 빠르게 안내해 드립니다.
           </p>
           <ul class="info-list">
             <li><strong>1공장</strong>경기도 광주시 초월읍 동막골길 150-43</li>
             <li><strong>2공장</strong>경기도 김포시 통진읍 가현로 72</li>
             <li><strong>디자인연구소</strong>서울특별시 중구 장충단로 263 밀리오레 1607 (T. 02-2273-7764 / F. 02-2274-7734)</li>
-            <li><strong>대표자 / 문의 메일</strong>김희진 대표 / bestline@lineel.co.kr</li>
+            <li><strong>설치·A/S 문의 / 대표 메일</strong>031-797-7764 / 김희진 대표 · bestline@lineel.co.kr</li>
           </ul>
         </div>
 
@@ -502,8 +653,8 @@
               <label>문의 품목</label>
               <select id="item">
                 <option value="엘리베이터 조명천장 (표준 15종)">엘리베이터 조명천장 (표준 15종)</option>
-                <option value="엘리베이터 인테리어 판넬">엘리베이터 인테리어 판넬</option>
                 <option value="엘리베이터 에어컨">엘리베이터 에어컨</option>
+                <option value="엘리베이터 인테리어 판넬">엘리베이터 인테리어 판넬</option>
                 <option value="엘리베이터 공기청정기">엘리베이터 공기청정기</option>
                 <option value="기타 / 복합 문의">기타 / 복합 문의</option>
               </select>
@@ -534,6 +685,7 @@
       <p>
         <span>연구소 : 서울특별시 중구 장충단로 263 밀리오레 1607</span>
         <span>TEL : 02-2273-7764</span>
+        <span>A/S : 031-797-7764</span>
         <span>FAX : 02-2274-7734</span>
       </p>
       <p style="margin-top: 10px;">© 2026 LINE ELEVATOR SYSTEM. All Rights Reserved.</p>
@@ -602,6 +754,14 @@
       e.target.classList.add("active");
       renderModels(e.target.dataset.filter);
     });
+
+    function selectAirconQuote(modelName) {
+      document.getElementById("item").value = "엘리베이터 에어컨";
+      const msgBox = document.getElementById("message");
+      msgBox.value = `[문의 모델: ${modelName}]\n\n현장명 / 카사이즈(또는 적용 중량) / 수량 / 옵션(난방·리모컨·중앙제어) / 납기일: `;
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      msgBox.focus();
+    }
 
     function openModal(code) {
       const item = ceilingModels.find(m => m.code === code);
